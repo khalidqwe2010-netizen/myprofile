@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خالد | الموقع الشخصي</title>
+  
+  <!-- Tajawal Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg: #030305;
+      --bg-elevated: #0a0a0f;
+      --cyan: #00f2ff;
+      --purple: #bd00ff;
+      --pink: #ff0055;
+      --text: #ffffff;
+      --text-muted: #8a8a9a;
+      --border: rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* Noise Grain Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, var(--cyan), var(--pink));
+      border-radius: 3px;
+    }
+
+    /* Cursor Glow */
+    .cursor-glow {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0, 242, 255, 0.07)0%, transparent 70%);
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left 0.15s ease-out, top 0.15s ease-out;
+    }
+
+    /* Animated Text Gradient */
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--purple), var(--cyan));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textGradient 4s linear infinite;
+    }
+    @keyframes textGradient {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: linear-gradient(to bottom, rgba(3,3,5,0.8), transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(3,3,5,0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 5%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transition: width 0.3s ease;
+ border-radius: 2px;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Ambient Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: rgba(0, 242, 255, 0.18);
+      top: -10%;
+      left: -5%;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 450px;
+      height: 450px;
+      background: rgba(189, 0, 255, 0.15);
+      bottom: -10%;
+      right: -5%;
+      animation: orbFloat 10s ease-in-out infinite alternate-reverse;
+    }
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 0, 85, 0.12);
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(30px, -30px); }
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      padding: 10rem 5% 5rem;
+      overflow: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-photo-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2.5rem;
+    }
+    .hero-photo {
+      width: 185px;
+      height: 185px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hero-photo-wrapper:hover .hero-photo {
+      transform: scale(1.08);
+    }
+
+    .photo-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: conic-gradient(from0deg, var(--cyan), var(--purple), var(--pink), var(--cyan));
+      filter: blur(8px);
+      opacity: 0.5;
+      z-index: 1;
+      animation: spinRing 4s linear infinite;
+    }
+    .photo-glow {
+      position: absolute;
+      inset: -30px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent, var(--cyan), var(--purple), transparent);
+      filter: blur(25px);
+      opacity: 0.2;
+      z-index: 0;
+      animation: spinRing 8s linear infinite;
+    }
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+    .typing-wrapper {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+      height: 2.5rem;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: var(--cyan);
+      margin-right: 4px;
+      vertical-align: middle;
+      animation: blink 0.7s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-bio {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 550px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.9;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.4rem;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: none;
+      cursor: pointer;
+ position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #fff;
+      box-shadow: 0 10px 40px rgba(0, 242, 255, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 15px 50px rgba(189, 0, 255, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+      transform: translateY(-4px);
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      display: table;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      right: 15%;
+      width: 70%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      border-radius: 4px;
+    }
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      margin-top: 2rem;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px) scale(0.95);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Social Cards */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      perspective: 1000px;
+    }
+
+    .social-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: transform 0.1s ease, box-shadow 0.5s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+ overflow: hidden;
+    }
+
+    /* Card top gradient bar */
+    .social-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: var(--card-color);
+      opacity: 0.8;
+      transition: height 0.4s ease, opacity 0.4s ease;
+ border-radius: 24px 24px 0 0;
+    }
+    .social-card:hover::before {
+      height: 100%;
+      opacity: 0.08;
+      border-radius: 24px;
+    }
+
+    .social-card:hover {
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: var(--card-glow);
+    }
+
+    .social-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.4s ease;
+    }
+
+    .social-card:hover .social-icon {
+      transform: scale(1.15) rotate(-5deg);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .social-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+    .social-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      line-height: 1.7;
+      min-height: 80px;
+    }
+
+    .social-btn {
+      display: inline-block;
+      padding: 0.6rem 1.8rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.4s ease;
+      background: rgba(255,255,255,0.03);
+      position: relative;
+      z-index: 2;
+    }
+    .social-btn:hover {
+      border-color: transparent;
+      background: var(--card-color);
+      color: #fff;
+      box-shadow: 0 5px 25px var(--card-shadow);
+      transform: scale(1.05);
+    }
+
+    /* Instagram Section */
+    .instagram-section {
+      position: relative;
+    }
+    .insta-wrapper {
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .insta-card {
+      background: linear-gradient(145deg, rgba(225, 48, 108, 0.08), rgba(0, 242, 255, 0.03));
+      border: 1px solid rgba(225, 48, 108, 0.25);
+      border-radius: 32px;
+      padding: 4rem;
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s ease;
+    }
+    .insta-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 40px 90px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .insta-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(225, 48, 108, 0.18), transparent 60%);
+      top:50%;
+      right: 0;
+      transform: translate(20%, -50%);
+      pointer-events: none;
+ z-index: 0;
+    }
+
+    .insta-photo-wrap {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .insta-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(225, 48, 108, 0.6);
+      box-shadow: 0 0 50px rgba(225, 48, 108, 0.3);
+      transition: transform 0.5s ease;
+    }
+    .insta-photo-wrap:hover .insta-photo {
+      transform: scale(1.05);
+    }
+    .insta-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #bc1888);
+      border: 3px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(220, 39, 67, 0.3);
+    }
+    .insta-badge i {
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .insta-meta {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+    .insta-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ff6b9d;
+      background: rgba(255, 0, 85, 0.1);
+      border: 1px solid rgba(255, 0, 85, 0.2);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .insta-name {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 0.4rem;
+    }
+    .insta-handle {
+      display: block;
+      font-weight: 700;
+      color: #ff4e88;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+    }
+    .insta-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      line-height: 1.9;
+      max-width: 450px;
+    }
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1rem 2.8rem;
+      background: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 12px 40px rgba(220, 39, 67, 0.35);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .insta-btn:hover {
+      transform: scale(1.07) translateY(-3px);
+      box-shadow: 0 18px 50px rgba(220, 39, 67, 0.5);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 4rem 5%;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: radial-gradient(circle at top, rgba(0,242,255,0.02), transparent);
+ }
+    footer .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: rgba(3,3,5,0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero h1 { font-size: 2.4rem; }
+      .typing-wrapper { font-size: 1.1rem; }
+      .section-title { font-size: 2rem; }
+      
+      .insta-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 2rem;
+      }
+      .insta-desc { margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="logo gradient-text">ĸнαℓiɒ ¹⁶</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#social">حساباتي</a></li>
+      <li><a href="#instagram">قناة الانستغرام</a></li>
+    </ul>
+    <button class="mobile-menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas class="hero-canvas" id="particleCanvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-photo-wrapper">
+        <div class="photo-glow"></div>
+        <div class="photo-ring"></div>
+        <img src="https://i.ibb.co/vvxL0LK2/84342589-a293-4d0e-b212-653c113c85a5.jpg" alt="صورتي الشخصية" class="hero-photo">
+      </div>
+      <h1 class="gradient-text">ĸнαℓiɒ ¹⁶</h1>
+      <div class="typing-wrapper">
+        <span class="typing-cursor"></span><span id="typingText"></span>
+      </div>
+      <p class="hero-bio">
+
+فَاصْبِرْ صَبْرًا جَمِيلًا     </p>
+      <div class="hero-buttons">
+        <a href="#social" class="btn btn-primary"><i class="fas fa-rocket"></i>  حساباتي</a>
+        <a href="#instagram" class="btn btn-outline"><i class="fab fa-instagram"></i> قناة الانستغرام</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA (4 Platforms Only) -->
+  <section id="social">
+    <div class="section-header reveal">
+      <h2 class="section-title">حساباتي على التواصل</h2>
+      <p class="section-subtitle">أربع منصات تجمعنا... اختر منصتك المفضلة وانضم إلى رحلتي</p>
+    </div>
+
+    <div class="social-grid" id="cardsContainer">
+      <!-- Instagram -->
+      <div class="social-card reveal" style="--card-color: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#bc1888); --card-glow: 0 20px 60px rgba(220,39,67,0.25); --card-shadow: rgba(220,39,67,0.3);">
+        <div class="social-icon"><i class="fab fa-instagram" style="background: linear-gradient(45deg,#f09433,#dc2743,#bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i></div>
+        <h3>إنستغرام</h3>
+        <p>9h9.l</p>
+        <a href="https://www.instagram.com/9h9.l/" target="_blank" class="social-btn">زيارة الحساب</a>
+      </div>
+
+      <!-- X (Twitter) -->
+      <div class="social-card reveal" style="--card-color: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#bc1888); --card-glow: 0 20px 60px rgba(220,39,67,0.25); --card-shadow: rgba(220,39,67,0.3);">
+        <div class="social-icon"><i class="fab fa-instagram" style="background: linear-gradient(45deg,#f09433,#dc2743,#bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i></div>
+        <h3>إنستغرام</h3>
+        <p>7k7.z</p>
+        <a href="https://www.instagram.com/7k7.z/" target="_blank" class="social-btn">زيارة الحساب</a>
+      </div>
+
+      <!-- TikTok -->
+      <div class="social-card reveal" style="--card-color: linear-gradient(45deg,#ff0050,#00f2ff); --card-glow: 0 20px 60px rgba(255,0,80,0.25); --card-shadow: rgba(255,0,80,0.3);">
+        <div class="social-icon"><i class="fab fa-tiktok" style="color: #fff; text-shadow: 2px 0 #ff0050, -2px 0 #00f2ff;"></i></div>
+        <h3>تيك توك</h3>
+        <p>7k7.v</p>
+        <a href="https://www.tiktok.com/@7k7.v" target="_blank" class="social-btn">زيارة الحساب</a>
+      </div>
+
+      <!-- Telegram -->
+      <div class="social-card reveal" style="--card-color: #0088cc; --card-glow: 0 20px 60px rgba(0,136,204,0.2); --card-shadow: rgba(0,136,204,0.3);">
+        <div class="social-icon"><i class="fab fa-telegram-plane" style="color: #0088cc;"></i></div>
+        <h3>تيليجرام</h3>
+        <p>khc_d</p>
+        <a href="t.me/khc_d" target="_blank" class="social-btn">زيارة الحساب </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM SHOWCASE -->
+  <section id="instagram" class="instagram-section">
+    <div class="section-header reveal">
+      <h2 class="section-title">قناة الانستغرام</h2>
+      <p class="section-subtitle">حيث أشارك كل مايخص كرة القدم.</p>
+    </div>
+
+    <div class="insta-wrapper reveal">
+      <div class="insta-glow"></div>
+      <div class="insta-card" id="instaCard">
+        <div class="insta-photo-wrap">
+          <img src="https://i.ibb.co/Dg5Y614y/5344052043926149775.jpg" alt="القناة" class="insta-photo">
+ <div class="insta-badge"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-meta">
+          <span class="insta-label">قناة اخبار واهداف </span>
+ <h3 class="insta-name">OFFSIDE | أخبار وأهداف الكرة</h3>
+          <span class="insta-handle">@9h9.l</span>
+          <p class="insta-desc">
+            مساحة ابداعية اشارك فيها جميع اخبار الكرة المستيدرة 
+ </p>
+          <a href="https://www.instagram.com/channel/AbbD92iRay89jBxe/" target="_blank" class="insta-btn">
+            <i class="fab fa-instagram"></i> الانضمام إلى القناة
+ </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo gradient-text">خالد</div>
+    <p>جميع الحقوق محفوظة &copy; 2026 | صُنع بإتقان وشغف</p>
+  </footer>
+
+  <script>
+    /* ---- Cursor Glow ---- */
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    /* ---- Particle Canvas ---- */
+    (function() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+      const count = 50;
+      const connectDist = 130;
+
+      function resize() {
+        const hero = document.querySelector('.hero');
+        w = canvas.width = hero.offsetWidth;
+        h = canvas.height = hero.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * w;
+          this.y = Math.random() * h;
+          this.vx = (Math.random() - 0.5) * 0.6;
+          this.vy = (Math.random() - 0.5) * 0.6;
+          this.size = Math.random() * 1.5 + 0.5;
+ }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > w) this.vx *= -1;
+          if (this.y < 0 || this.y > h) this.vy *= -1;
+        }
+        draw() {
+          ctx.fillStyle = 'rgba(0, 242, 255, 0.45)';
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      for(let i = 0; i < count; i++) particles.push(new Particle());
+
+      let mouse = { x: null, y: null };
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => { p.update(); p.draw(); });
+
+        for(let i = 0; i < particles.length; i++) {
+          for(let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist < connectDist) {
+              const opacity = 0.18 * (1 - dist / connectDist);
+              ctx.strokeStyle = `rgba(0, 242, 255, ${opacity})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+          if(mouse.x && mouse.y) {
+            const dxm = particles[i].x - mouse.x;
+            const dym = particles[i].y - mouse.y;
+            const distm = Math.sqrt(dxm*dxm + dym*dym);
+            if(distm < 180) {
+              ctx.strokeStyle = `rgba(189, 0, 255, ${0.15 * (1 - distm/180)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+ requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    /* ---- Typing Effect ---- */
+    const roles = ["", "", ""];
+ let roleIdx = 0, charIdx = 0, deleting = false;
+    const typingEl = document.getElementById('typingText');
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if(deleting) {
+        typingEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typingEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      if(!deleting && charIdx === current.length) {
+        deleting = true;
+        setTimeout(typeLoop, 2000);
+      } else if(deleting && charIdx === 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(typeLoop, 400);
+      } else {
+        setTimeout(typeLoop, deleting ? 40 : 90);
+      }
+    }
+    typeLoop();
+
+    /* ---- Scroll Reveal ---- */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ---- Navbar Scroll ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ---- Mobile Menu ---- */
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+
+    /* ---- 3D Tilt Cards ---- */
+    const cards = document.querySelectorAll('.social-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const rx = ((y - cy) / cy) * -12;
+        const ry = ((x - cx) / cx) * 12;
+        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+      });
+    });
+
+    /* ---- Instagram Card Tilt ---- */
+    const instaCard = document.getElementById('instaCard');
+    if(instaCard) {
+      instaCard.addEventListener('mousemove', (e) => {
+        const rect = instaCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const rx = ((y - cy) / cy) * -4;
+        const ry = ((x - cx) / cx) * 4;
+        instaCard.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+      });
+      instaCard.addEventListener('mouseleave', () => {
+        instaCard.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+      });
+    }
+  </script>
+
+</body>
+</html>
